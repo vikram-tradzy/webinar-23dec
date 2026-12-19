@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free live class: Decoding BTC short straddles | Tradzy</title>
+<meta name="description" content="Free live class with Vikram Kashikar on Wednesday, 23 December 2026 at 8:00 pm IST. Crypto taxation, fees, the options landscape, backtest risk, and a 0DTE short straddle system.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#141414; --muted:#5f5f5f; --line:#e6e2da; --bg:#f7f4ee; --card:#fff; --accent:#1f4d3a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Inter, system-ui, sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .brand { font-weight: 600; letter-spacing: .02em; }
+  .asci { background:#fff; border-bottom:1px solid var(--line); font-size:13px; color:#222; padding:10px 0; text-align:center; }
+  .hero { display:grid; grid-template-columns: 1.2fr .8fr; gap: 36px; padding: 42px 0 28px; align-items:start; }
+  .kicker { font-size: 13px; letter-spacing:.08em; text-transform: uppercase; color: var(--accent); font-weight:600; }
+  h1 { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; font-size: 52px; line-height: 1.05; margin: 10px 0 14px; }
+  h2 { font-size: 22px; margin: 0 0 14px; }
+  .lead { font-size: 18px; color: #333; }
+  .meta { margin-top: 18px; font-weight: 500; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  label { display:block; font-size: 13px; margin: 12px 0 6px; }
+  input { width:100%; padding: 13px 14px; border:1px solid #d5d0c6; border-radius: 10px; font-size: 16px; }
+  button { width:100%; margin-top: 16px; height: 48px; border:0; border-radius: 999px; background: var(--accent); color:#fff; font-size: 16px; cursor: pointer; }
+  button:disabled { opacity:.6; }
+  .fine { font-size: 12px; color: var(--muted); text-align:center; margin: 10px 0 0; }
+  .err { color:#9b1c1c; font-size: 14px; margin-top: 8px; }
+  section { padding: 28px 0; border-top: 1px solid var(--line); }
+  ol, ul { padding-left: 20px; }
+  li { margin: 8px 0; }
+  .host { display:flex; gap:16px; align-items:flex-start; }
+  .host img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; object-position: top; }
+  .quotes { display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  blockquote { margin:0; background:#fff; border:1px solid var(--line); border-radius: 12px; padding: 16px; }
+  blockquote footer { margin-top: 8px; color: var(--muted); font-size: 13px; }
+  footer.site { padding: 28px 0 40px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
+  .done { text-align:center; padding: 12px 0; }
+  .done a { color: var(--accent); }
+  @media (max-width: 760px) {
+    .hero, .quotes { grid-template-columns: 1fr; }
+    h1 { font-size: 40px; }
+  }
+</style>
+<script>
+!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+a=t.getElementsByTagName(n)[0],a.parentNode.insertBefore(u,a))}(window,document,'script');
+twq('config','rnz5s');
+</script>
+</head>
+<body>
+<header><div class="wrap brand">Tradzy</div></header>
+<div class="asci">Crypto products and NFTs are unregulated and can be highly risky. There may be no regulatory recourse for any loss from such transactions.</div>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <div class="kicker">Free live class · Crypto options</div>
+      <h1>Decoding BTC short straddles.</h1>
+      <p class="lead">A free live class with Vikram Kashikar on crypto taxation, fees, the options landscape, backtest risk, and a 0DTE short straddle system.</p>
+      <p class="meta">Wednesday, 23 December 2026 · 8:00 pm IST · About 90 minutes</p>
+    </div>
+    <div class="card" id="register">
+      <h2>Reserve a free seat</h2>
+      <p class="fine" style="text-align:left;margin-top:0">We'll send the Zoom link on WhatsApp. No card required.</p>
+      <form id="lead">
+        <label for="name">Full name</label>
+        <input id="name" name="name" autocomplete="name" required>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <label for="phone">WhatsApp number</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+        <p class="err" id="err" hidden></p>
+        <button type="submit" id="go">Reserve my free seat</button>
+      </form>
+      <div class="done" id="done" hidden>
+        <p><strong>Seat reserved.</strong></p>
+        <p>Join the WhatsApp group for the Zoom link and reminder.</p>
+        <p><a id="wa" href="https://chat.whatsapp.com/IfhAqJ5wXJ8Boc6koIresd" target="_blank" rel="noopener">Open the WhatsApp group</a></p>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2>What we talk about</h2>
+    <ol>
+      <li><strong>Crypto taxation, fees and the option trading landscape.</strong> How tax, fees, and the current crypto options market change the math on a short straddle.</li>
+      <li><strong>How inaccurate backtests can blow your account.</strong> Where a backtest can look clean and still hide the risk that shows up in a live book.</li>
+      <li><strong>Decoding a 0DTE short straddle system.</strong> The structure of a 0DTE short straddle, including payoff, strike, and the risk that sits on both sides.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>This class is for you if</h2>
+    <ul>
+      <li>You trade crypto options and want the short straddle decoded.</li>
+      <li>You've seen a clean backtest and want to know where it can fail.</li>
+      <li>You want taxation, fees, and the options landscape in the same session.</li>
+    </ul>
+    <h2>Skip it if</h2>
+    <ul>
+      <li>You want high returns with zero risk.</li>
+      <li>You are looking for a trade signal, not an explanation of the system.</li>
+      <li>You want a get-rich-quick scheme, not a walkthrough of the risk.</li>
+    </ul>
+  </section>
+
+  <section class="host">
+    <img src="vikram.png" alt="Vikram Kashikar">
+    <div>
+      <h2>Vikram Kashikar</h2>
+      <p>Vikram Kashikar is founder of Tradzy, a quant analyst, and a prop trader. He previously worked at ICICI Direct and Kotak Securities. In this live class he decodes BTC short straddles: crypto taxation, fees, the options landscape, and how inaccurate backtests can blow an account.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>What people say after the workshop</h2>
+    <div class="quotes">
+      <blockquote>“I had looked at short straddles and ignored fees and tax. Walking through the landscape first made the rest of the session easier to follow.”<footer>Rahul Verma, Software Engineer, Pune</footer></blockquote>
+      <blockquote>“The backtest section was the useful part. A clean equity curve is not the same as a book I would actually hold.”<footer>Priya Sharma, CA, Mumbai</footer></blockquote>
+      <blockquote>“He decoded the 0DTE short straddle without treating it like a sure thing. The risk on both sides was the point.”<footer>Amit Deshmukh, Business owner, Ahmedabad</footer></blockquote>
+      <blockquote>“I came for the payoff chart. I stayed for how taxation, fees, and a bad backtest can change the same trade.”<footer>Rajesh Nair, Analyst, Bengaluru</footer></blockquote>
+    </div>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <p><strong>Do I need to know how to code?</strong><br>No. This is a live class for traders. Vikram walks through the short straddle, the costs, and the backtest risk in plain language.</p>
+    <p><strong>How do I get the Zoom link?</strong><br>Register with your name, email and WhatsApp number, then join the WhatsApp group. The link and reminder go there.</p>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Crypto products and NFTs are unregulated and can be highly risky. There may be no regulatory recourse for any loss from such transactions.</p>
+    <p>Your name, email and WhatsApp number are used only to register you for this free class and to send the session link and reminder. © 2026 Deltanext Technologies Pvt Limited. Not financial advice. This is an educational session.</p>
+  </div>
+</footer>
+
+<script>
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbzB7sB0dcytvMKk2L7JzrBkf1DAJP24s3VZW4ZHc6jFOqhR4PHce4CcmizCugEZPsyW/exec";
+const WHATSAPP = "https://chat.whatsapp.com/IfhAqJ5wXJ8Boc6koIresd";
+const form = document.getElementById("lead");
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const err = document.getElementById("err");
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const digits = phone.replace(/\D/g, "");
+  err.hidden = true;
+  if (!name || !email || !phone) { err.textContent = "All fields are required."; err.hidden = false; return; }
+  if (!/^\d{10}$/.test(digits)) { err.textContent = "Enter a valid 10-digit mobile number."; err.hidden = false; return; }
+  const btn = document.getElementById("go");
+  btn.disabled = true;
+  btn.textContent = "Reserving…";
+  const payload = { name, email, phone, timestamp: new Date().toISOString(), page: "webinar2", session: "2026-12-23T20:00:00+05:30" };
+  try {
+    await fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+  } catch (e) {}
+  if (window.twq) {
+    window.twq("event", "tw-rnz5s-ro2rm", {
+      conversion_id: crypto.randomUUID(),
+      email_address: email || undefined,
+      phone_number: digits.length === 10 ? "+91" + digits : undefined
+    });
+  }
+  form.hidden = true;
+  document.getElementById("done").hidden = false;
+  window.open(WHATSAPP, "_blank");
+});
+</script>
+</body>
+</html>
