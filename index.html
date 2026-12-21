@@ -5,43 +5,441 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free live class: Decoding BTC short straddles | Tradzy</title>
 <meta name="description" content="Free live class with Vikram Kashikar on Wednesday, 23 December 2026 at 8:00 pm IST. Crypto taxation, fees, the options landscape, backtest risk, and a 0DTE short straddle system.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0b0f0e">
 <style>
-  :root { --ink:#141414; --muted:#5f5f5f; --line:#e6e2da; --bg:#f7f4ee; --card:#fff; --accent:#1f4d3a; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: Inter, system-ui, sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
-  header { padding: 18px 0; border-bottom: 1px solid var(--line); }
-  .brand { font-weight: 600; letter-spacing: .02em; }
-  .asci { background:#fff; border-bottom:1px solid var(--line); font-size:13px; color:#222; padding:10px 0; text-align:center; }
-  .hero { display:grid; grid-template-columns: 1.2fr .8fr; gap: 36px; padding: 42px 0 28px; align-items:start; }
-  .kicker { font-size: 13px; letter-spacing:.08em; text-transform: uppercase; color: var(--accent); font-weight:600; }
-  h1 { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; font-size: 52px; line-height: 1.05; margin: 10px 0 14px; }
-  h2 { font-size: 22px; margin: 0 0 14px; }
-  .lead { font-size: 18px; color: #333; }
-  .meta { margin-top: 18px; font-weight: 500; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
-  label { display:block; font-size: 13px; margin: 12px 0 6px; }
-  input { width:100%; padding: 13px 14px; border:1px solid #d5d0c6; border-radius: 10px; font-size: 16px; }
-  button { width:100%; margin-top: 16px; height: 48px; border:0; border-radius: 999px; background: var(--accent); color:#fff; font-size: 16px; cursor: pointer; }
-  button:disabled { opacity:.6; }
-  .fine { font-size: 12px; color: var(--muted); text-align:center; margin: 10px 0 0; }
-  .err { color:#9b1c1c; font-size: 14px; margin-top: 8px; }
-  section { padding: 28px 0; border-top: 1px solid var(--line); }
-  ol, ul { padding-left: 20px; }
-  li { margin: 8px 0; }
-  .host { display:flex; gap:16px; align-items:flex-start; }
-  .host img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; object-position: top; }
-  .quotes { display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  blockquote { margin:0; background:#fff; border:1px solid var(--line); border-radius: 12px; padding: 16px; }
-  blockquote footer { margin-top: 8px; color: var(--muted); font-size: 13px; }
-  footer.site { padding: 28px 0 40px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
-  .done { text-align:center; padding: 12px 0; }
-  .done a { color: var(--accent); }
-  @media (max-width: 760px) {
-    .hero, .quotes { grid-template-columns: 1fr; }
-    h1 { font-size: 40px; }
+  @font-face { font-family:"Poppins"; font-weight:400; font-style:normal; font-display:swap; src:url("fonts/Poppins-Regular.ttf") format("truetype"); }
+  @font-face { font-family:"Poppins"; font-weight:500; font-style:normal; font-display:swap; src:url("fonts/Poppins-Medium.ttf") format("truetype"); }
+  @font-face { font-family:"Poppins"; font-weight:600; font-style:normal; font-display:swap; src:url("fonts/Poppins-SemiBold.ttf") format("truetype"); }
+  @font-face { font-family:"Poppins"; font-weight:700; font-style:normal; font-display:swap; src:url("fonts/Poppins-Bold.ttf") format("truetype"); }
+  @font-face { font-family:"Inter"; font-weight:100 900; font-style:normal; font-display:swap; src:url("fonts/Inter-Variable.ttf") format("truetype"); }
+
+  /* Palette sampled from the approved dark green X creative */
+  :root {
+    --bg:#0b0f0e; --bg-glow:#0f1e17;
+    --panel:#0e1a16; --panel-2:#0a1511; --panel-3:#12221b;
+    --line:rgba(52,211,153,.22); --line-soft:rgba(255,255,255,.08);
+    --mint:#34d399; --btn:#15a369; --btn-hover:#18b574;
+    --white:#f5f7f6; --text:#c3cdc8; --muted:#9fb0a8;
+    --grid:rgba(255,255,255,.035);
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    margin:0; color:var(--text); background:var(--bg);
+    font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif; font-size:16px; line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img { max-width:100%; display:block; }
+  [hidden] { display:none !important; }
+  a { color:var(--mint); }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 24px; }
+
+  /* Header */
+  header.top { border-bottom:1px solid var(--line-soft); background:rgba(11,15,14,.92); }
+  .nav { display:flex; align-items:center; justify-content:space-between; height:72px; }
+  .nav .logo { height:40px; width:auto; }
+  .nav-cta {
+    font-family:Poppins, sans-serif; font-weight:600; font-size:14px; text-decoration:none; color:#fff;
+    background:var(--btn); padding:9px 18px; border-radius:10px; transition:background .15s;
+  }
+  .nav-cta:hover { background:var(--btn-hover); }
+
+  /* ASCI bars */
+  .asci {
+    background:#0e1713; border-bottom:1px solid var(--line-soft);
+    font-size:13px; line-height:1.5; color:#d5ded9; padding:10px 0; text-align:center;
+  }
+  .asci .wrap { display:flex; gap:8px; justify-content:center; align-items:flex-start; }
+  .asci svg { flex:0 0 auto; margin-top:3px; }
+
+  /* Hero */
+  .hero {
+    position:relative; overflow:hidden;
+    background:
+      radial-gradient(900px 520px at 78% 108%, rgba(52,211,153,.16), rgba(52,211,153,0) 70%),
+      radial-gradient(700px 420px at 8% 0%, rgba(52,211,153,.05), rgba(52,211,153,0) 70%),
+      var(--bg);
+  }
+  .hero::before {
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background-image:linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:44px 44px;
+    -webkit-mask-image:linear-gradient(to bottom, #000 60%, transparent);
+            mask-image:linear-gradient(to bottom, #000 60%, transparent);
+  }
+  .hero-grid {
+    position:relative; display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+    gap:40px; align-items:center; padding-top:56px; padding-bottom:64px;
+  }
+  .hero-copy { padding:8px 0 0; }
+  .tags { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:22px; }
+  .live {
+    display:inline-flex; align-items:center; gap:8px; background:#1b2c24; color:#bee6d2;
+    font-family:Poppins, sans-serif; font-weight:600; font-size:12px; letter-spacing:.08em;
+    padding:6px 12px; border-radius:8px;
+  }
+  .live .dot { width:8px; height:8px; border-radius:50%; background:#dc3c3c; box-shadow:0 0 0 3px rgba(220,60,60,.18); }
+  .kicker { font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--mint); font-weight:600; }
+  h1 {
+    font-family:Poppins, sans-serif; font-weight:600; color:var(--white);
+    font-size:clamp(40px, 5.2vw, 68px); line-height:1.06; letter-spacing:-.015em; margin:0 0 18px;
+  }
+  h1 .mint { display:block; color:var(--mint); }
+  .lead { font-size:19px; line-height:1.55; color:#b2bdb7; margin:0 0 28px; max-width:560px; }
+  .datebar {
+    display:inline-flex; align-items:center; gap:18px; padding:8px 8px 8px 20px;
+    background:var(--panel-2); border:1.5px solid rgba(190,205,198,.75); border-radius:14px;
+  }
+  .datebar .when { font-family:Poppins, sans-serif; font-weight:600; font-size:18px; color:var(--white); white-space:nowrap; }
+  .datebar .when span { color:var(--muted); padding:0 4px; }
+  .datebar .join {
+    font-family:Poppins, sans-serif; font-weight:600; font-size:16px; color:#fff; text-decoration:none;
+    background:var(--btn); padding:10px 22px; border-radius:10px; transition:background .15s;
+  }
+  .datebar .join:hover { background:var(--btn-hover); }
+  .dur { margin:14px 0 0; font-size:14px; color:var(--muted); }
+
+  /* Hero visual: payoff panel + cutout + name card */
+  .visual { position:relative; height:560px; }
+  .payoff {
+    position:absolute; left:0; top:110px; width:64%; aspect-ratio:640/420;
+    background:var(--panel); border:1.5px solid rgba(52,211,153,.3); border-radius:22px;
+    padding:20px 22px;
+  }
+  .payoff .stack { position:absolute; border-radius:22px; z-index:-1; }
+  .visual { isolation:isolate; }
+  .payoff .s1 { left:22px; right:22px; top:-26px; height:60px; background:#182820; }
+  .payoff .s2 { left:11px; right:11px; top:-13px; height:60px; background:#14221c; }
+  .payoff .lbl { font-family:Poppins, sans-serif; font-weight:600; font-size:12px; letter-spacing:.06em; color:#96aa9f; }
+  .payoff svg { position:absolute; left:8%; right:8%; top:22%; width:84%; height:62%; overflow:visible; }
+  .payoff .strike { position:absolute; left:0; right:0; bottom:12px; text-align:center; }
+  .portrait { position:absolute; right:-80px; bottom:0; height:90%; width:auto; filter:drop-shadow(0 18px 30px rgba(0,0,0,.45)); }
+  .namecard {
+    position:absolute; right:0; bottom:34px; z-index:2;
+    background:rgba(10,21,17,.94); border:1.5px solid rgba(52,211,153,.38); border-radius:14px;
+    padding:12px 20px; backdrop-filter:blur(4px);
+  }
+  .namecard strong { display:block; font-family:Poppins, sans-serif; font-weight:600; font-size:19px; color:var(--white); line-height:1.3; }
+  .namecard span { font-size:13.5px; color:#aab9b2; }
+
+  /* Registration */
+  .register-band { padding:0 0 72px; position:relative; }
+  .card.form-card {
+    display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:40px; align-items:center;
+    background:linear-gradient(180deg, #11201a, #0c1612);
+    border:1px solid var(--line); border-radius:24px; padding:40px 44px;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,.7);
+  }
+  .form-intro h2 { font-size:30px; }
+  .form-intro p { color:#b2bdb7; margin:0 0 18px; }
+  .form-points { list-style:none; padding:0; margin:0; }
+  .form-points li { display:flex; gap:10px; align-items:center; color:var(--text); margin:8px 0; font-size:15px; }
+  .form-points li::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--mint); flex:0 0 auto; }
+  form#lead { display:grid; grid-template-columns:1fr 1fr; gap:0 16px; }
+  form#lead .full, form#lead .err, form#lead button { grid-column:1 / -1; }
+  label { display:block; font-size:13px; font-weight:500; color:#cfd8d4; margin:0 0 6px; }
+  .field { margin-bottom:14px; }
+  input {
+    width:100%; padding:13px 14px; border:1px solid rgba(255,255,255,.14); border-radius:10px;
+    font-size:16px; font-family:inherit; color:var(--white); background:#08100d; outline:none;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  input:focus { border-color:var(--mint); box-shadow:0 0 0 3px rgba(52,211,153,.18); }
+  input:-webkit-autofill { -webkit-text-fill-color:var(--white); -webkit-box-shadow:0 0 0 1000px #08100d inset; }
+  button {
+    width:100%; margin-top:6px; height:52px; border:0; border-radius:12px; background:var(--btn); color:#fff;
+    font-family:Poppins, sans-serif; font-weight:600; font-size:16px; cursor:pointer; transition:background .15s;
+  }
+  button:hover { background:var(--btn-hover); }
+  button:disabled { opacity:.6; cursor:default; }
+  .fine { font-size:13px; color:var(--muted); text-align:center; margin:10px 0 0; }
+  .err { color:#ff8a80; font-size:14px; margin:0 0 8px; }
+  .done { text-align:center; padding:12px 0; grid-column:1 / -1; }
+  .done p:first-child { font-family:Poppins, sans-serif; font-size:22px; color:var(--mint); }
+  .done a { display:inline-block; margin-top:6px; padding:12px 22px; border-radius:12px; background:var(--btn); color:#fff; text-decoration:none; font-weight:600; }
+
+  /* Sections */
+  main > section.block { padding:64px 0; border-top:1px solid var(--line-soft); }
+  h2 { font-family:Poppins, sans-serif; font-weight:600; color:var(--white); font-size:28px; line-height:1.25; margin:0 0 22px; letter-spacing:-.01em; }
+  .sec-label { font-family:Poppins, sans-serif; font-weight:600; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--mint); margin-bottom:10px; }
+
+  .topics { list-style:none; counter-reset:t; padding:0; margin:0; display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .topics li {
+    counter-increment:t; margin:0; background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:26px 24px;
+  }
+  .topics li::before {
+    content:"0" counter(t); display:inline-flex; align-items:center; justify-content:center;
+    width:40px; height:40px; border-radius:10px; background:rgba(52,211,153,.12); color:var(--mint);
+    font-family:Poppins, sans-serif; font-weight:600; font-size:15px; margin-bottom:16px;
+  }
+  .topics li strong { display:block; font-family:Poppins, sans-serif; font-weight:600; color:var(--white); font-size:17px; line-height:1.4; margin-bottom:8px; }
+  .topics li { color:#aebbb5; font-size:15px; }
+
+  .fit { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .fit .box { background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:28px 28px 18px; }
+  .fit .box.skip { border-color:rgba(255,255,255,.09); background:#0d1311; }
+  .fit ul { list-style:none; padding:0; margin:0; }
+  .fit li { position:relative; padding-left:34px; margin:0 0 14px; color:var(--text); }
+  .fit li::before {
+    position:absolute; left:0; top:2px; width:22px; height:22px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700;
+  }
+  .fit .yes li::before { content:"✓"; background:rgba(52,211,153,.15); color:var(--mint); }
+  .fit .skip li::before { content:"✕"; background:rgba(255,255,255,.07); color:#9aa8a2; }
+
+  .host {
+    display:grid; grid-template-columns:300px minmax(0,1fr); gap:40px; align-items:center;
+    background:linear-gradient(135deg, #11201a, #0c1612 70%); border:1px solid var(--line); border-radius:24px; padding:36px 40px;
+  }
+  .host-photo {
+    position:relative; aspect-ratio:1/1; border-radius:20px; overflow:hidden;
+    background:radial-gradient(circle at 50% 30%, rgba(52,211,153,.22), rgba(52,211,153,.04) 70%), #0b1511;
+    border:1px solid var(--line);
+  }
+  .host-photo img { position:absolute; left:50%; bottom:0; transform:translateX(-50%); height:94%; width:auto; }
+  .host h2 { margin-bottom:4px; }
+  .host .role { color:var(--mint); font-weight:500; margin:0 0 14px; }
+  .host p { margin:0; color:#b2bdb7; font-size:16.5px; }
+
+  .quotes { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  blockquote { margin:0; background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:24px 26px; color:#d3dcd8; position:relative; }
+  
+  blockquote footer { margin-top:12px; color:var(--muted); font-size:14px; font-weight:500; }
+
+  blockquote { display:flex; flex-direction:column; justify-content:space-between; }
+  blockquote footer::before { content:""; display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--mint); margin:0 8px 2px 0; }
+
+  .info-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+  .info { background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:24px 22px; }
+  .info .ico { display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:10px; background:rgba(52,211,153,.12); color:var(--mint); font-family:Poppins, sans-serif; font-weight:600; font-size:15px; margin-bottom:14px; }
+  .info strong { display:block; font-family:Poppins, sans-serif; font-weight:600; color:var(--white); font-size:17px; line-height:1.4; margin-bottom:6px; }
+  .info p { margin:0; color:#aebbb5; font-size:15px; }
+
+  .faq { display:grid; gap:14px; }
+  .faq .q { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:22px 26px; }
+  .faq .q strong { display:block; font-family:Poppins, sans-serif; font-weight:600; color:var(--white); font-size:17px; margin-bottom:6px; }
+  .faq .q { color:#b2bdb7; }
+
+  .final-cta { text-align:center; padding:8px 0 0; }
+  .final-cta a { display:inline-block; font-family:Poppins, sans-serif; font-weight:600; color:#fff; background:var(--btn); text-decoration:none; padding:14px 30px; border-radius:12px; }
+
+  footer.site { padding:36px 0 44px; color:var(--muted); font-size:13px; border-top:1px solid var(--line-soft); background:#090d0c; }
+  footer.site .asci-foot { color:#d5ded9; padding:12px 16px; border:1px solid var(--line-soft); border-radius:10px; background:#0e1713; }
+  footer.site img { height:30px; width:auto; margin-bottom:18px; opacity:.9; }
+
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns:1fr; gap:8px; padding-top:40px; padding-bottom:36px; }
+    .visual { height:460px; max-width:520px; width:100%; margin:0 auto; }
+    .card.form-card { grid-template-columns:1fr; gap:24px; }
+    .topics { grid-template-columns:1fr; }
+    .info-grid { grid-template-columns:1fr 1fr; }
+    .host { grid-template-columns:220px minmax(0,1fr); gap:28px; }
+  }
+  @media (max-width: 680px) {
+    .wrap { padding:0 18px; }
+    .nav { height:62px; }
+    .nav .logo { height:34px; }
+    .nav-cta { font-size:13px; padding:8px 14px; }
+    .asci { font-size:12px; text-align:left; padding:9px 0; }
+    .hero-copy { text-align:left; }
+    h1 { font-size:40px; }
+    .lead { font-size:16.5px; margin-bottom:22px; }
+    .tags { margin-bottom:16px; }
+    .datebar { display:flex; width:100%; justify-content:space-between; gap:10px; padding:7px 7px 7px 14px; }
+    .datebar .when { font-size:15px; }
+    .datebar .join { font-size:15px; padding:9px 16px; }
+    .visual { height:400px; max-width:400px; }
+    .payoff { top:64px; left:0; width:58%; }
+    .payoff .lbl { font-size:9px; white-space:nowrap; letter-spacing:.03em; }
+    .payoff { padding:14px 14px; }
+    .portrait { height:84%; right:-40px; }
+    .payoff .s1 { top:-20px; }
+    .payoff .s2 { top:-10px; }
+    .namecard { bottom:22px; padding:10px 16px; }
+    .namecard strong { font-size:17px; }
+    .register-band { padding-bottom:48px; }
+    .card.form-card { padding:26px 20px; border-radius:20px; }
+    form#lead { grid-template-columns:1fr; }
+    .form-intro h2 { font-size:25px; }
+    main > section.block { padding:44px 0; }
+    h2 { font-size:24px; }
+    .fit, .quotes, .info-grid { grid-template-columns:1fr; }
+    .host { grid-template-columns:1fr; padding:26px 22px; text-align:left; }
+    .host-photo { width:200px; }
+  }
+  @media (max-width: 360px) {
+    h1 { font-size:35px; }
+    .datebar .when { font-size:13.5px; }
+  }
+
+  /* ---- Registration moved into the hero ---- */
+  .hero-grid {
+    grid-template-columns:minmax(0,1fr) 440px;
+    grid-template-areas:"copy form" "visual form";
+    column-gap:48px; row-gap:0; align-items:start;
+    padding-top:36px; padding-bottom:44px;
+  }
+  .hero-copy { grid-area:copy; padding-top:6px; }
+  .hero-form { grid-area:form; }
+  .visual { grid-area:visual; height:250px; margin-top:22px; max-width:620px; }
+  .hero-grid h1 { font-size:clamp(40px, 4.4vw, 60px); margin-bottom:14px; }
+  .hero-grid .lead { font-size:17.5px; margin-bottom:22px; }
+  .hero-grid .tags { margin-bottom:18px; }
+  .visual .payoff { top:34px; left:0; width:56%; }
+  .visual .portrait { right:auto; left:36%; bottom:0; height:100%; }
+  .visual .namecard { right:auto; left:60%; bottom:18px; }
+  .hero-form .card.form-card {
+    display:block; padding:28px 30px 30px; border-radius:22px;
+    border-color:rgba(52,211,153,.38);
+    box-shadow:0 30px 70px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(52,211,153,.06);
+  }
+  .hero-form .form-intro h2 { font-size:26px; margin-bottom:8px; }
+  .hero-form .form-intro p { margin-bottom:10px; }
+  .hero-form .form-points { display:flex; flex-wrap:wrap; gap:4px 18px; margin-bottom:18px; }
+  .hero-form .form-points li { margin:0; font-size:14px; }
+  .hero-form form#lead { grid-template-columns:1fr; }
+  #register { scroll-margin-top:16px; }
+
+  /* Shorter laptop screens: tighten the hero so the form and photo both fit */
+  @media (min-width: 981px) and (max-height: 820px) {
+    .nav { height:62px; }
+    .asci { padding:7px 0; }
+    .hero-grid { padding-top:24px; padding-bottom:30px; }
+    .hero-grid h1 { font-size:50px; margin-bottom:10px; }
+    .hero-grid .lead { font-size:16.5px; margin-bottom:16px; }
+    .hero-grid .tags { margin-bottom:14px; }
+    .visual { height:210px; margin-top:16px; }
+    .hero-form .card.form-card { padding:22px 26px 24px; }
+    .hero-form .field { margin-bottom:11px; }
+    .hero-form input { padding:11px 14px; }
+    .hero-form button { height:48px; }
+  }
+
+  /* Tablet and mobile: copy, then form, then photo */
+  @media (max-width: 980px) {
+    .hero-grid {
+      grid-template-columns:1fr;
+      grid-template-areas:"copy" "form" "visual";
+      row-gap:22px; padding-top:28px; padding-bottom:32px;
+    }
+    .visual { height:400px; max-width:440px; margin:10px auto 0; }
+    .hero-form { max-width:560px; width:100%; }
+  }
+  @media (max-width: 680px) {
+    .hero-grid { row-gap:16px; padding-top:18px; padding-bottom:28px; }
+    .hero-grid .tags { margin-bottom:10px; }
+    .hero-grid h1 { font-size:34px; line-height:1.08; margin-bottom:10px; }
+    .hero-grid .lead { font-size:15px; line-height:1.45; margin-bottom:12px; }
+    .hero-grid .dur { display:none; }
+    .hero-form .card.form-card { padding:18px 18px 20px; border-radius:18px; }
+    .hero-form .form-intro h2 { font-size:22px; margin-bottom:4px; }
+    .hero-form .form-intro .sec-label { margin-bottom:4px; }
+    .hero-form .form-intro p { font-size:13.5px; margin-bottom:6px; }
+    .hero-form .form-points { margin-bottom:12px; gap:2px 14px; }
+    .hero-form .form-points li { font-size:13px; }
+    .hero-form .field { margin-bottom:10px; }
+    .hero-form label { margin-bottom:4px; }
+    .hero-form input { padding:11px 12px; }
+    .hero-form button { height:48px; margin-top:4px; }
+    .visual { height:360px; max-width:380px; }
+  }
+  @media (max-width: 680px) and (max-height: 780px) {
+    .hero-grid { padding-top:14px; row-gap:12px; }
+    .hero-grid h1 { font-size:31px; }
+    .hero-grid .lead { display:none; }
+  }
+  @media (max-width: 360px) {
+    .hero-grid h1 { font-size:30px; }
+  }
+
+  /* ---- Sticky bottom register bar ---- */
+  body { padding-bottom:calc(84px + env(safe-area-inset-bottom, 0px)); }
+  .sticky-reg {
+    position:fixed; left:0; right:0; bottom:0; z-index:50;
+    display:flex; justify-content:center; pointer-events:none;
+    padding:0 16px calc(14px + env(safe-area-inset-bottom, 0px));
+    transition:transform .25s ease, opacity .25s ease;
+  }
+  .sticky-reg.is-hidden { transform:translateY(130%); opacity:0; }
+  .sticky-reg .bar {
+    pointer-events:auto;
+    display:flex; align-items:center; gap:18px; padding:8px 8px 8px 20px;
+    background:rgba(10,21,17,.96); border:1.5px solid rgba(190,205,198,.75); border-radius:14px;
+    box-shadow:0 14px 40px -10px rgba(0,0,0,.75);
+    backdrop-filter:blur(6px);
+  }
+  .sticky-reg .when { font-family:Poppins, sans-serif; font-weight:600; font-size:17px; color:var(--white); white-space:nowrap; }
+  .sticky-reg .when span { color:var(--muted); padding:0 4px; }
+  .sticky-reg .lbl { font-size:14px; color:#b2bdb7; white-space:nowrap; }
+  .sticky-reg .join {
+    font-family:Poppins, sans-serif; font-weight:600; font-size:16px; color:#fff; text-decoration:none;
+    background:var(--btn); padding:10px 24px; border-radius:10px; white-space:nowrap;
+  }
+  .sticky-reg .join:hover { background:var(--btn-hover); }
+  @media (max-width: 680px) {
+    body { padding-bottom:calc(76px + env(safe-area-inset-bottom, 0px)); }
+    .sticky-reg { padding:0 12px calc(10px + env(safe-area-inset-bottom, 0px)); }
+    .sticky-reg .bar { width:100%; justify-content:space-between; gap:10px; padding:6px 6px 6px 14px; border-radius:12px; }
+    .sticky-reg .when { font-size:14px; }
+    .sticky-reg .lbl { display:none; }
+    .sticky-reg .join { font-size:15px; padding:9px 20px; }
+  }
+  @media (max-width: 360px) {
+    .sticky-reg .when { font-size:13px; }
+    .sticky-reg .bar { padding-left:10px; }
+  }
+
+  /* Mobile: compact the top so the whole form fits on the first screen */
+  @media (max-width: 680px) {
+    .nav { height:54px; }
+    .nav .logo { height:30px; }
+    .asci { font-size:11px; line-height:1.4; padding:6px 0; }
+    .asci svg { margin-top:1px; }
+    .hero-grid .tags { flex-wrap:nowrap; gap:8px; margin-bottom:8px; }
+    .hero-grid .live { padding:4px 9px; font-size:11px; }
+    .hero-grid .live { white-space:nowrap; }
+    .hero-grid .kicker { font-size:11px; letter-spacing:.05em; white-space:nowrap; }
+    .hero-grid h1 { font-size:32px; margin-bottom:8px; }
+    .hero-grid .lead { font-size:14px; margin-bottom:10px; }
+    .datebar { padding:5px 5px 5px 14px; }
+    .datebar .join { padding:8px 16px; }
+    .hero-grid { row-gap:12px; padding-top:14px; }
+    .hero-form .card.form-card { padding:14px 16px 16px; }
+    .hero-form .form-intro .sec-label { display:none; }
+    .hero-form .form-intro h2 { font-size:20px; margin-bottom:2px; }
+    .hero-form .form-intro p { margin-bottom:10px; }
+    .hero-form .form-points { display:none; }
+    .hero-form form#lead { grid-template-columns:1fr 1fr; gap:0 10px; }
+    .hero-form .field { margin-bottom:9px; }
+    .hero-form label { font-size:12.5px; margin-bottom:3px; }
+    .hero-form input { padding:10px 11px; }
+    .hero-form button { height:46px; }
+  }
+  @media (max-width: 680px) and (max-height: 780px) {
+    .hero-grid .lead { display:none; }
+    .hero-grid h1 { font-size:30px; }
+  }
+  @media (max-width: 360px) {
+    .hero-grid h1 { font-size:29px; }
+    .hero-grid .kicker { font-size:10.5px; }
+  }
+
+  @media (max-width: 980px) {
+    .visual .namecard { left:auto; right:0; bottom:22px; }
+    .visual .namecard strong { white-space:nowrap; }
+    .visual .portrait { left:auto; right:-20px; height:88%; }
+    .visual .payoff { left:0; width:58%; top:70px; }
+  }
+
+  @media (min-width: 981px) {
+    .visual .namecard strong, .visual .namecard span { white-space:nowrap; }
+  }
+  @media (min-width: 981px) and (max-width: 1279px) {
+    .hero-grid { grid-template-columns:minmax(0,1fr) 400px; column-gap:32px; }
+    .visual .namecard { left:auto; right:0; padding:10px 16px; }
+    .visual .namecard strong { font-size:17px; }
+    .visual .namecard span { font-size:12.5px; }
+    .visual .portrait { left:32%; }
   }
 </style>
 <script>
@@ -53,90 +451,165 @@ twq('config','rnz5s');
 <script>!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_BBeYiQI4jHSSQV");whop.track("page");</script>
 </head>
 <body>
-<header><div class="wrap brand">Tradzy</div></header>
-<div class="asci">Crypto products and NFTs are unregulated and can be highly risky. There may be no regulatory recourse for any loss from such transactions.</div>
+<header class="top"><div class="wrap nav"><img class="logo" src="assets/tradzy-logo.png" alt="Tradzy"><a class="nav-cta" href="#register">Reserve a free seat</a></div></header>
+<div class="asci"><div class="wrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span>Crypto products and NFTs are unregulated and can be highly risky. There may be no regulatory recourse for any loss from such transactions.</span></div></div>
 
-<main class="wrap">
-  <div class="hero">
-    <div>
-      <div class="kicker">Free live class · Crypto options</div>
-      <h1>Decoding BTC short straddles.</h1>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="tags">
+        <span class="live"><span class="dot"></span>LIVE WEBINAR</span>
+        <span class="kicker">Free live class · Crypto options</span>
+      </div>
+      <h1><span>Decoding</span> <span class="mint">BTC short straddles.</span></h1>
       <p class="lead">A free live class with Vikram Kashikar on crypto taxation, fees, the options landscape, backtest risk, and a 0DTE short straddle system.</p>
-      <p class="meta">Wednesday, 23 December 2026 · 8:00 pm IST · About 90 minutes</p>
+      <div class="datebar">
+        <span class="when">Wed<span>·</span>23 Dec<span>·</span>8 PM IST</span>
+        <a class="join" href="#register">Join now</a>
+      </div>
+      <p class="dur">Wednesday, 23 December 2026 · 8:00 pm IST · About 90 minutes</p>
     </div>
-    <div class="card" id="register">
-      <h2>Reserve a free seat</h2>
-      <p class="fine" style="text-align:left;margin-top:0">We'll send the Zoom link on WhatsApp. No card required.</p>
-      <form id="lead">
-        <label for="name">Full name</label>
-        <input id="name" name="name" autocomplete="name" required>
-        <label for="email">Email</label>
-        <input id="email" name="email" type="email" autocomplete="email" required>
-        <label for="phone">WhatsApp number</label>
-        <input id="phone" name="phone" type="tel" autocomplete="tel" required>
-        <p class="err" id="err" hidden></p>
-        <button type="submit" id="go">Reserve my free seat</button>
-      </form>
-      <div class="done" id="done" hidden>
-        <p><strong>Seat reserved.</strong></p>
-        <p>Join the WhatsApp group for the Zoom link and reminder.</p>
-        <p><a id="wa" href="https://chat.whatsapp.com/IfhAqJ5wXJ8Boc6koIresd" target="_blank" rel="noopener">Open the WhatsApp group</a></p>
+    <div class="hero-form">
+      <div class="card form-card" id="register">
+        <div class="form-intro">
+          <div class="sec-label">Free live class</div>
+          <h2>Reserve a free seat</h2>
+          <p class="fine" style="text-align:left;margin-top:0">We'll send the Zoom link on WhatsApp. No card required.</p>
+          <ul class="form-points">
+            <li>Wednesday, 23 December 2026 · 8:00 pm IST</li>
+            <li>About 90 minutes</li>
+          </ul>
+        </div>
+        <form id="lead">
+          <div class="field full">
+            <label for="name">Full name</label>
+            <input id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="phone">WhatsApp number</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+          </div>
+          <p class="err" id="err" hidden></p>
+          <button type="submit" id="go">Reserve my free seat</button>
+        </form>
+        <div class="done" id="done" hidden>
+          <p><strong>Seat reserved.</strong></p>
+          <p>Join the WhatsApp group for the Zoom link and reminder.</p>
+          <p><a id="wa" href="https://chat.whatsapp.com/IfhAqJ5wXJ8Boc6koIresd" target="_blank" rel="noopener">Open the WhatsApp group</a></p>
+        </div>
       </div>
     </div>
-  </div>
 
-  <section>
+    <div class="visual">
+      <div class="payoff">
+        <div class="stack s1"></div><div class="stack s2"></div>
+        <div class="lbl">SHORT STRADDLE&nbsp;&nbsp;/&nbsp;&nbsp;PAYOFF</div>
+        <svg viewBox="0 0 520 240" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="0" y1="120" x2="520" y2="120" stroke="#5a6e64" stroke-width="3"/>
+          <polyline points="30,220 260,20 490,220" fill="none" stroke="#34d399" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="260" cy="20" r="11" fill="#34d399"/>
+        </svg>
+        <div class="lbl strike">STRIKE</div>
+      </div>
+      <img class="portrait" src="assets/vikram-cutout.png" alt="Vikram Kashikar">
+      <div class="namecard"><strong>Vikram Kashikar</strong><span>Founder, Tradzy · Quant Analyst</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="block">
+    <div class="sec-label">Agenda</div>
     <h2>What we talk about</h2>
-    <ol>
+    <ol class="topics">
       <li><strong>Crypto taxation, fees and the option trading landscape.</strong> How tax, fees, and the current crypto options market change the math on a short straddle.</li>
       <li><strong>How inaccurate backtests can blow your account.</strong> Where a backtest can look clean and still hide the risk that shows up in a live book.</li>
       <li><strong>Decoding a 0DTE short straddle system.</strong> The structure of a 0DTE short straddle, including payoff, strike, and the risk that sits on both sides.</li>
     </ol>
   </section>
 
-  <section>
-    <h2>This class is for you if</h2>
-    <ul>
-      <li>You trade crypto options and want the short straddle decoded.</li>
-      <li>You've seen a clean backtest and want to know where it can fail.</li>
-      <li>You want taxation, fees, and the options landscape in the same session.</li>
-    </ul>
-    <h2>Skip it if</h2>
-    <ul>
-      <li>You want high returns with zero risk.</li>
-      <li>You are looking for a trade signal, not an explanation of the system.</li>
-      <li>You want a get-rich-quick scheme, not a walkthrough of the risk.</li>
-    </ul>
-  </section>
-
-  <section class="host">
-    <img src="vikram.png" alt="Vikram Kashikar">
-    <div>
-      <h2>Vikram Kashikar</h2>
-      <p>Vikram Kashikar is founder of Tradzy, a quant analyst, and a prop trader. He previously worked at ICICI Direct and Kotak Securities. In this live class he decodes BTC short straddles: crypto taxation, fees, the options landscape, and how inaccurate backtests can blow an account.</p>
+  <section class="block">
+    <div class="fit">
+      <div class="box yes">
+        <h2>This class is for you if</h2>
+        <ul>
+          <li>You trade crypto options and want the short straddle decoded.</li>
+          <li>You've seen a clean backtest and want to know where it can fail.</li>
+          <li>You want taxation, fees, and the options landscape in the same session.</li>
+        </ul>
+      </div>
+      <div class="box skip">
+        <h2>Skip it if</h2>
+        <ul>
+          <li>You want high returns with zero risk.</li>
+          <li>You are looking for a trade signal, not an explanation of the system.</li>
+          <li>You want a get-rich-quick scheme, not a walkthrough of the risk.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section>
+  <section class="block">
+    <div class="sec-label">Your host</div>
+    <div class="host">
+      <div class="host-photo"><img src="assets/vikram-cutout.png" alt="Vikram Kashikar"></div>
+      <div>
+        <h2>Vikram Kashikar</h2>
+        <p class="role">Founder, Tradzy · Quant Analyst</p>
+        <p>Vikram Kashikar is founder of Tradzy, a quant analyst, and a prop trader. He previously worked at ICICI Direct and Kotak Securities. In this live class he decodes BTC short straddles: crypto taxation, fees, the options landscape, and how inaccurate backtests can blow an account.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="sec-label">Testimonials</div>
     <h2>What people say after the workshop</h2>
     <div class="quotes">
       <blockquote>“I had looked at short straddles and ignored fees and tax. Walking through the landscape first made the rest of the session easier to follow.”<footer>Rahul Verma, Software Engineer, Pune</footer></blockquote>
       <blockquote>“The backtest section was the useful part. A clean equity curve is not the same as a book I would actually hold.”<footer>Priya Sharma, CA, Mumbai</footer></blockquote>
       <blockquote>“He decoded the 0DTE short straddle without treating it like a sure thing. The risk on both sides was the point.”<footer>Amit Deshmukh, Business owner, Ahmedabad</footer></blockquote>
       <blockquote>“I came for the payoff chart. I stayed for how taxation, fees, and a bad backtest can change the same trade.”<footer>Rajesh Nair, Analyst, Bengaluru</footer></blockquote>
+      <blockquote>“I knew what a straddle was, but not how the short side is put together. The payoff and strike explanation made the structure clear.”<footer>Kumaraswamy, Bangalore</footer></blockquote>
+      <blockquote>“The part on fees and taxation was new to me. It showed how costs change the picture of a short straddle.”<footer>Sandeep Singh, Chandigarh</footer></blockquote>
+      <blockquote>“Good breakdown of the 0DTE short straddle. The risk on both sides was explained without any hype.”<footer>Ayush Gupta, Bangalore</footer></blockquote>
+      <blockquote>“The backtest discussion was useful. It showed where a clean backtest can still hide risk before you trade it live.”<footer>Amit, Ahmedabad</footer></blockquote>
+      <blockquote>“Explained in plain language. I could follow the crypto options landscape even without a coding background.”<footer>Meera Joshi, Indore</footer></blockquote>
+      <blockquote>“I liked that taxation, fees and the options landscape were covered before the strategy itself.”<footer>Karthik Reddy, Hyderabad</footer></blockquote>
+      <blockquote>“Clear session on how a short straddle is structured and what to check in a backtest.”<footer>Rohit Malhotra, Delhi</footer></blockquote>
+      <blockquote>“Useful to see how the strike and payoff fit into a 0DTE short straddle, and where the risk sits.”<footer>Sneha Iyer, Kochi</footer></blockquote>
     </div>
   </section>
 
-  <section>
+  <section class="block" id="before-you-join">
+    <div class="sec-label">Before you join</div>
+    <h2>How the session works</h2>
+    <div class="info-grid">
+      <div class="info"><span class="ico">01</span><strong>Live, about 90 minutes</strong><p>A free live class on Wednesday, 23 December 2026 at 8:00 pm IST.</p></div>
+      <div class="info"><span class="ico">02</span><strong>Zoom link on WhatsApp</strong><p>Register with your name, email and WhatsApp number, then join the WhatsApp group. The link and reminder go there.</p></div>
+      <div class="info"><span class="ico">03</span><strong>No coding needed</strong><p>This is a live class for traders. Vikram walks through the short straddle, the costs, and the backtest risk in plain language.</p></div>
+      <div class="info"><span class="ico">04</span><strong>Free, no card required</strong><p>The class is free, and no card is required to reserve a seat.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="sec-label">FAQ</div>
     <h2>Questions</h2>
-    <p><strong>Do I need to know how to code?</strong><br>No. This is a live class for traders. Vikram walks through the short straddle, the costs, and the backtest risk in plain language.</p>
-    <p><strong>How do I get the Zoom link?</strong><br>Register with your name, email and WhatsApp number, then join the WhatsApp group. The link and reminder go there.</p>
+    <div class="faq">
+      <p class="q"><strong>Do I need to know how to code?</strong>No. This is a live class for traders. Vikram walks through the short straddle, the costs, and the backtest risk in plain language.</p>
+      <p class="q"><strong>How do I get the Zoom link?</strong>Register with your name, email and WhatsApp number, then join the WhatsApp group. The link and reminder go there.</p>
+    </div>
+    <div class="final-cta" style="margin-top:36px"><a href="#register">Reserve a free seat</a></div>
   </section>
 </main>
 
 <footer class="site">
   <div class="wrap">
-    <p>Crypto products and NFTs are unregulated and can be highly risky. There may be no regulatory recourse for any loss from such transactions.</p>
+    <img src="assets/tradzy-logo.png" alt="Tradzy">
+    <p class="asci-foot">Crypto products and NFTs are unregulated and can be highly risky. There may be no regulatory recourse for any loss from such transactions.</p>
     <p>Your name, email and WhatsApp number are used only to register you for this free class and to send the session link and reminder. © 2026 Deltanext Technologies Pvt Limited. Not financial advice. This is an educational session.</p>
   </div>
 </footer>
@@ -176,6 +649,44 @@ form.addEventListener("submit", async (e) => {
   document.getElementById("done").hidden = false;
   window.open(WHATSAPP, "_blank");
 });
+</script>
+
+<div class="sticky-reg is-hidden" id="stickyReg" aria-label="Register for the webinar">
+  <div class="bar">
+    <span class="when">Wed<span>·</span>23 Dec<span>·</span>8 PM IST</span>
+    <span class="lbl">Free live class</span>
+    <a class="join" href="#register">Register</a>
+  </div>
+</div>
+<script>
+(function () {
+  var bar = document.getElementById("stickyReg");
+  var card = document.getElementById("register");
+  var done = document.getElementById("done");
+  if (!bar || !card) return;
+  var formInView = true;
+  function registered() { return done && !done.hidden; }
+  function update() {
+    var hide = formInView || registered();
+    bar.classList.toggle("is-hidden", hide);
+    bar.setAttribute("aria-hidden", hide ? "true" : "false");
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      formInView = entries[0].isIntersecting;
+      update();
+    }, { threshold: 0.15 }).observe(card);
+  } else {
+    formInView = false;
+  }
+  if (done && "MutationObserver" in window) {
+    new MutationObserver(update).observe(done, { attributes: true, attributeFilter: ["hidden"] });
+  }
+  bar.querySelector("a").addEventListener("click", function () {
+    setTimeout(function () { var n = document.getElementById("name"); if (n && !registered()) n.focus({ preventScroll: true }); }, 600);
+  });
+  update();
+})();
 </script>
 </body>
 </html>
