@@ -169,6 +169,9 @@ form.addEventListener("submit", async (e) => {
       phone_number: digits.length === 10 ? "+91" + digits : undefined
     });
   }
+  if (window.whop) {
+    window.whop.track("complete_registration");
+  }
   form.hidden = true;
   document.getElementById("done").hidden = false;
   window.open(WHATSAPP, "_blank");
